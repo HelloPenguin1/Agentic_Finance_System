@@ -177,9 +177,6 @@ The vector database uses local persistent ChromaDB storage.
 | Local execution | `backend/chroma_db/` |
 | Cloud Run | `/tmp/chroma_db` |
 
-The implementation uses `langchain_chroma.Chroma` without explicitly specifying a collection name, so the default collection is used.
-
-Cloud Run uses instance-local temporary storage. Indexed documents should therefore not be considered durable across instance replacement or scaling.
 
 ### Retrieval Configuration
 
@@ -209,18 +206,6 @@ Pydantic models enforce consistent outputs across the agent workflow.
 | `final_answer` | Final synthesized answer and citations |
 
 Definitions are maintained in `backend/output_val/structured_outputs.py`.
-
-## Configuration and Environment Variables
-
-The backend uses `python-dotenv` to load environment variables.
-
-| Variable | Purpose |
-|---|---|
-| `GROQ_API_KEY` | Authentication for Groq-hosted LLMs |
-| `LANGSMITH_API_KEY` | LangSmith authentication |
-| `LANGSMITH_TRACING` | Enables or disables LangSmith tracing |
-| `BACKEND_URL` | FastAPI base URL used by the Streamlit frontend |
-
 
 
 ## Docker Deployment
@@ -252,17 +237,13 @@ The `.env` file must be present in the current working directory and contain the
 
 ## Engineering Considerations and Limitations
 
-- The backend and frontend communicate through HTTP APIs.
-- The current implementation does not provide a separate authentication or tenant-isolation layer.
 - `/clear_vectorstore` clears the shared Chroma collection and is a destructive operation.
 - The ingestion endpoint processes one filing year per request.
 - The filing fetcher retrieves 8-K filings, but the financial workers currently filter retrieval to 10-K and 10-Q.
 - Filing-year metadata is stored but is not currently applied as a retrieval filter.
-- Cloud Run's `/tmp` storage is ephemeral and should not be treated as persistent production storage.
 - The system uses structured Pydantic outputs to constrain planner, worker, and synthesis responses.
-- LangSmith tracing provides visibility into LLM invocation execution when enabled.
 
-## Historical Deployment
+## Deployment
 
 The backend was successfully deployed to Google Cloud Run on July 28, 2026.
 
