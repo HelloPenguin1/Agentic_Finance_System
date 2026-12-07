@@ -23,42 +23,32 @@ The application retrieves SEC filings directly from EDGAR, converts them into ve
 - Financial report generation across multiple business dimensions
 - REST API built with FastAPI
 - Streamlit frontend
-- Dockerized deployment on Google Cloud Run
+- Dockerized backend, previously deployed on Google Cloud Run
 
 ---
 
 # Architecture
 
-```
-                     User Query
-                          │
-                          ▼
-                Planning / Query Decomposer
-                          │
-        Extract:
-        • Company
-        • Intent
-        • Filing Sections
-        • Date Range
-                          │
-                          ▼
-                  Retrieval Pipeline
-          (Vector Search + Reranking)
-                          │
-                          ▼
-               Multi-Agent Orchestrator
-                          │
-        ┌────────┬────────┬────────┬────────┬────────┐
-        ▼        ▼        ▼        ▼        ▼
-    Revenue  Profit.  Liquidity   Risk   Management
-      Agent    Agent     Agent    Agent     Agent
-        └────────┴────────┴────────┴────────┴────────┘
-                          │
-                          ▼
-                 Synthesizer Agent
-                          │
-                          ▼
-             Citation-Grounded Response
+```mermaid
+flowchart TD
+    query[User Query] --> planner[Planning / Query Decomposer]
+    planner --> extracted["Extract: Company, Intent, Filing Sections, Date Range"]
+    extracted --> retrieval["Retrieval Pipeline<br/>(Vector Search + Reranking)"]
+    retrieval --> orchestrator[Multi-Agent Orchestrator]
+
+    orchestrator --> revenue[Revenue Agent]
+    orchestrator --> profitability[Profitability Agent]
+    orchestrator --> liquidity[Liquidity Agent]
+    orchestrator --> risk[Risk Agent]
+    orchestrator --> management[Management Agent]
+
+    revenue --> synthesizer[Synthesizer Agent]
+    profitability --> synthesizer
+    liquidity --> synthesizer
+    risk --> synthesizer
+    management --> synthesizer
+
+    synthesizer --> response[Citation-Grounded Response]
 ```
 
 ---
@@ -121,18 +111,18 @@ Groq
 ## Deployment
 
 - Docker
-- Google Cloud Run
+- Google Cloud Run (previous deployment)
 - Streamlit Community Cloud
 
 ---
 
 # Current Database Design (IMP)
 
-The current implementation uses a **local persistent ChromaDB directory** mounted within the Cloud Run container.
+The Cloud Run deployment used a **local persistent ChromaDB directory** mounted within the container.
 
 This design was intentionally chosen to keep deployment lightweight and simplify the demonstration of the retrieval pipeline.
 
-Because the application currently runs on a **single Cloud Run instance**, all users share the same vector database.
+Because that deployment ran on a **single Cloud Run instance**, all users shared the same vector database.
 
 As a result:
 
@@ -171,3 +161,18 @@ Future releases will also incorporate authentication and namespace-based retriev
 - Pinecone vector database migration
 - Conversation memory
 - Access to numeric data tables
+
+---
+
+## Deployment
+
+- Platform: Google Cloud Run
+- Backend: FastAPI
+- Containerization: Docker
+- Region: asia-south1
+- Container Registry: Docker Hub
+- Deployment: Successfully deployed on July 28, 2026
+- Resources: 1 vCPU, 2 GiB memory
+- Deployment Evidence: Cloud Run revision status and health checks verified
+
+> Note: The original Cloud Run deployment is currently unavailable because its associated Google Cloud billing account was closed.
