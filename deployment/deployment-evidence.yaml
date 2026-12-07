@@ -1,0 +1,41 @@
+metadata:
+  creationTimestamp: '2026-07-28T08:44:26.665844Z'
+  name: fin-agentic-assistant-00013-6wb
+spec:
+  containers:
+  - image: mirror.gcr.io/sohamdatta05/fin-agentic-assistant@sha256:66e70cc6237846c7e6f461bbd0f9a38bd50e69374d16323f21588cf23ed4238c
+    ports:
+    - containerPort: 8080
+      name: http1
+    resources:
+      limits:
+        cpu: 1000m
+        memory: 2Gi
+status:
+  conditions:
+  - lastTransitionTime: '2026-07-28T08:48:46.049363Z'
+    message: Deploying revision succeeded in 4m19.38s.
+    status: 'True'
+    type: Ready
+  - lastTransitionTime: '2026-07-28T08:48:46.120733Z'
+    severity: Info
+    status: 'True'
+    type: Active
+  - lastTransitionTime: '2026-07-28T08:48:44.817527Z'
+    message: Containers became healthy in 2m55.93s.
+    status: 'True'
+    type: ContainerHealthy
+  - lastTransitionTime: '2026-07-28T08:45:47.647889Z'
+    message: Container image import completed in 1m13.15s.
+    status: 'True'
+    type: ContainerReady
+  - lastTransitionTime: '2026-07-28T08:48:46.005012Z'
+    message: Min instances provisioned successfully  in 2m58.21s.
+    status: 'True'
+    type: MinInstancesProvisioned
+  - lastTransitionTime: '2026-07-28T08:45:49.212629Z'
+    message: Provisioning imported containers completed in 1.56s. Checking container
+      health. This will wait for up to 4m for the configured startup probe, including
+      an initial delay of 0s.
+    status: 'True'
+    type: ResourcesAvailable
